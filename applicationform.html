@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Aparaitech | Live Project Application</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f4f8;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            padding: 1.5rem 1rem;
+            color: #1e2f3e;
+        }
+
+        .form-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1.5rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .form-header {
+            background: #0f2f3f;
+            padding: 1.8rem 2rem;
+            color: white;
+        }
+
+        .form-header h1 {
+            font-size: 1.9rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-header h1 span {
+            background: #e68a2e;
+            padding: 0.2rem 0.8rem;
+            border-radius: 2rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            display: inline-block;
+        }
+
+        .subhead {
+            margin-top: 0.5rem;
+            opacity: 0.85;
+            font-size: 0.95rem;
+        }
+
+        .info-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 0.8rem;
+        }
+
+        .info-strip a {
+            color: #ffcd7e;
+            text-decoration: none;
+        }
+
+        .badge-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.12);
+            padding: 0.25rem 0.9rem;
+            border-radius: 2rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .form-body {
+            padding: 2rem 2rem 2.2rem 2rem;
+        }
+
+        .benefits-panel {
+            background: #eef3f7;
+            border-left: 4px solid #e68a2e;
+            padding: 0.9rem 1.2rem;
+            border-radius: 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 0.8rem;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-bottom: 1.8rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-left: 4px solid #1c6f8c;
+            padding-left: 0.9rem;
+            margin: 1.5rem 0 1rem 0;
+            color: #1b4e66;
+        }
+
+        .section-title:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .field {
+            flex: 1 1 260px;
+            min-width: 200px;
+        }
+
+        .field.full-width {
+            flex: 1 1 100%;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 0.4rem;
+            color: #2c4b5e;
+        }
+
+        .required:after {
+            content: "*";
+            color: #d9534f;
+            margin-left: 0.25rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 1px solid #cfdfe8;
+            border-radius: 0.9rem;
+            font-size: 0.9rem;
+            font-family: inherit;
+            background: #ffffff;
+            transition: 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2c8eb3;
+            box-shadow: 0 0 0 3px rgba(44, 142, 179, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.4rem;
+        }
+
+        .radio-group label {
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0;
+            cursor: pointer;
+        }
+
+        input[type="radio"], input[type="checkbox"] {
+            width: auto;
+            transform: scale(1.02);
+            margin-right: 0.2rem;
+        }
+
+        .domains-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+            gap: 0.7rem;
+            background: #fbfefe;
+            padding: 1rem;
+            border-radius: 1rem;
+            border: 1px solid #e2edf2;
+        }
+
+        .domains-grid label {
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+        }
+
+        .other-field {
+            margin-top: 0.5rem;
+        }
+
+        button {
+            background: #1a6b8a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.9rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 2rem;
+            letter-spacing: 0.3px;
+        }
+
+        button:hover {
+            background: #0e556f;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #658196;
+            border-top: 1px solid #e2edf2;
+            padding-top: 1.2rem;
+        }
+
+        .inline-note {
+            font-size: 0.7rem;
+            color: #5d7e93;
+            margin-top: 0.2rem;
+        }
+
+        @media (max-width: 680px) {
+            .form-body {
+                padding: 1.2rem;
+            }
+            .form-header {
+                padding: 1.2rem;
+            }
+            .form-header h1 {
+                font-size: 1.5rem;
+            }
+            .domains-grid {
+                grid-template-columns: 1fr;
+            }
+            .section-title {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            input, select, textarea, button {
+                font-size: 16px;
+            }
+            .field {
+                min-width: 100%;
+            }
+            .benefits-panel {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="form-card">
+    <div class="form-header">
+        <h1>APARAITECH SOFTWARE <span>Live Projects</span></h1>
+        <div class="subhead">MNC real-time industry projects · practical experience · career acceleration</div>
+        <div class="badge-container">
+            <div class="badge">Students 1st year → final year</div>
+            <div class="badge">Working professionals</div>
+            <div class="badge">Score ≥80% → premium benefits</div>
+        </div>
+        <div class="info-strip">
+            <div>Experience letter | Letter of recommendation | Professional exposure</div>
+            <div>info@aparaitech.org | WhatsApp: 6364326342 | www.aparaitech.org</div>
+        </div>
+    </div>
+
+    <div class="form-body">
+        <div class="benefits-panel">
+            <span>80%+ performance: Direct HR round & work opportunity</span>
+            <span>Official experience certificate + letter of recommendation</span>
+            <span>Real-world project showcase</span>
+        </div>
+
+        <form id="appForm" method="post">
+            <!-- Personal Information -->
+            <div class="section-title">Personal Information</div>
+            <div class="form-row">
+                <div class="field">
+                    <label class="required">Full name</label>
+                    <input type="text" name="FullName" placeholder="e.g. Priya Mehta" required>
+                </div>
+                <div class="field">
+                    <label class="required">Email ID</label>
+                    <input type="email" name="Email" placeholder="priya@example.com" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label class="required">Contact number</label>
+                    <input type="tel" name="Contact" placeholder="9876543210" pattern="[0-9]{10}" required>
+                </div>
+                <div class="field">
+                    <label class="required">WhatsApp number</label>
+                    <input type="tel" name="WhatsApp" placeholder="9876543210" pattern="[0-9]{10}" required>
+                </div>
+            </div>
+
+            <!-- Academic -->
+            <div class="section-title">Academic & Qualification</div>
+            <div class="form-row">
+                <div class="field">
+                    <label class="required">College / University</label>
+                    <input type="text" name="College" placeholder="Name of institution" required>
+                </div>
+                <div class="field">
+                    <label class="required">Branch (e.g., CSE)</label>
+                    <input type="text" name="Branch" placeholder="Computer Science, ECE, etc." required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label class="required">Qualification</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="Qualification" value="Under Graduation"> Under graduation</label>
+                        <label><input type="radio" name="Qualification" value="Post Graduation"> Post graduation</label>
+                        <label><input type="radio" name="Qualification" value="Diploma"> Diploma</label>
+                        <label><input type="radio" name="Qualification" value="Other" id="otherQualRadio"> Other</label>
+                    </div>
+                    <div id="otherField" class="other-field" style="display: none;">
+                        <input type="text" name="OtherQualification" placeholder="Specify your qualification">
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="required">Pursuing year / status</label>
+                    <select name="PursuingYear" required>
+                        <option value="" disabled selected>Select</option>
+                        <option>1st year</option>
+                        <option>2nd year</option>
+                        <option>3rd year</option>
+                        <option>4th year</option>
+                        <option>Graduated</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Domains -->
+            <div class="section-title">Domain interest (select all that apply)</div>
+            <div class="domains-grid">
+                <label><input type="checkbox" name="Domains" value="WEB DEVELOPMENT"> Web development</label>
+                <label><input type="checkbox" name="Domains" value="PYTHON WITH MACHINE LEARNING"> Python with ML</label>
+                <label><input type="checkbox" name="Domains" value="ARTIFICIAL INTELLIGENCE"> Artificial intelligence</label>
+                <label><input type="checkbox" name="Domains" value="DATA SCIENCE"> Data science</label>
+                <label><input type="checkbox" name="Domains" value="CYBER SECURITY"> Cyber security</label>
+                <label><input type="checkbox" name="Domains" value="ARTIFICIAL INTELLIGENCE & DATA SCIENCE"> AI & Data science</label>
+                <label><input type="checkbox" name="Domains" value="EMBEDDED SYSTEM"> Embedded system</label>
+                <label><input type="checkbox" name="Domains" value="DIGITAL MARKETING"> Digital marketing</label>
+                <label><input type="checkbox" name="Domains" value="STOCK MARKET"> Stock market</label>
+                <label><input type="checkbox" name="Domains" value="DATA ANALYTICS"> Data analytics</label>
+                <label><input type="checkbox" name="Domains" value="IOT + HARDWARE KIT"> IoT + hardware kit</label>
+                <label><input type="checkbox" name="Domains" value="VLSI"> VLSI</label>
+                <label><input type="checkbox" name="Domains" value="BUSINESS ANALYST WITH HCL TECH"> Business analyst (HCL Tech)</label>
+                <label><input type="checkbox" name="Domains" value="DEVOPS"> DevOps</label>
+                <label><input type="checkbox" name="Domains" value="DATA STRUCTURE AND ALGORITHMS"> DSA</label>
+                <label><input type="checkbox" name="Domains" value="MERN FULL-STACK"> MERN full-stack</label>
+                <label><input type="checkbox" name="Domains" value="Java FULL-STACK"> Java full-stack</label>
+            </div>
+
+            <div class="form-row">
+                <div class="field">
+                    <label>Languages known (spoken)</label>
+                    <input type="text" name="Languages" placeholder="e.g., English, Hindi, Tamil">
+                </div>
+                <div class="field full-width">
+                    <label class="required">Purpose of joining live project program</label>
+                    <textarea rows="3" name="Purpose" placeholder="Briefly explain your motivation and career goals..." required></textarea>
+                </div>
+            </div>
+
+            <!-- Social channels -->
+            <div class="section-title">Company updates & communities</div>
+            <div class="form-row">
+                <div class="field">
+                    <label class="required">Have you joined Aparaitech LinkedIn? <span class="inline-note"><a href="https://www.linkedin.com/company/aparaitech/" target="_blank" rel="noopener">Visit page</a></span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="JoinedLinkedin" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="JoinedLinkedin" value="No"> No</label>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="required">Have you joined Aparaitech WhatsApp community? <span class="inline-note"><a href="https://whatsapp.com/channel/0029VbAqzsdCXC3IWPf3uG1O" target="_blank" rel="noopener">Join channel</a></span></label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="JoinedWhatsapp" value="Yes" required> Yes</label>
+                        <label><input type="radio" name="JoinedWhatsapp" value="No"> No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="inline-note" style="margin: 0.5rem 0 0 0;">All information must be accurate – evaluation and opportunities depend on provided details.</div>
+
+            <button type="submit" id="submitBtn">Submit application</button>
+            <footer>
+                By submitting, you confirm that the information is correct. Aparaitech respects your privacy.<br>
+                For support: info@aparaitech.org | WhatsApp: 6364326342
+            </footer>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Toggle "Other" qualification field
+    const otherRadioBtn = document.getElementById('otherQualRadio');
+    const otherDiv = document.getElementById('otherField');
+    const allQualRadios = document.querySelectorAll('input[name="Qualification"]');
+
+    function toggleOtherQual() {
+        if (otherRadioBtn && otherRadioBtn.checked) {
+            otherDiv.style.display = 'block';
+        } else {
+            otherDiv.style.display = 'none';
+        }
+    }
+
+    if (otherRadioBtn) {
+        otherRadioBtn.addEventListener('change', toggleOtherQual);
+        allQualRadios.forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value !== 'Other') {
+                    otherDiv.style.display = 'none';
+                } else {
+                    toggleOtherQual();
+                }
+            });
+        });
+        toggleOtherQual();
+    }
+
+    // ---------- GOOGLE SHEETS SUBMISSION ----------
+    // ✅ Your deployed Apps Script URL (no need to change)
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbz-JVCKBnVIFwbCWnCfSH7-XM_Re761Aj_xTZKcAbpZ6a-3xE-BbOc-y5_T6vqQ9kRkGw/exec';
+
+    const form = document.getElementById('appForm');
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const getValue = (name) => form.querySelector(`[name="${name}"]`)?.value.trim() || '';
+        const getCheckedRadio = (name) => document.querySelector(`input[name="${name}"]:checked`)?.value;
+
+        const FullName = getValue('FullName');
+        const Email = getValue('Email');
+        const Contact = getValue('Contact');
+        const WhatsApp = getValue('WhatsApp');
+        const College = getValue('College');
+        const Branch = getValue('Branch');
+        const PursuingYear = form.querySelector('select[name="PursuingYear"]').value;
+        const QualificationSelected = getCheckedRadio('Qualification');
+        const JoinedLinkedin = getCheckedRadio('JoinedLinkedin');
+        const JoinedWhatsapp = getCheckedRadio('JoinedWhatsapp');
+        const Purpose = getValue('Purpose');
+        const Languages = getValue('Languages');
+
+        // Validation
+        if (!FullName || !Email || !Contact || !WhatsApp || !College || !Branch || !PursuingYear || !QualificationSelected || !JoinedLinkedin || !JoinedWhatsapp || !Purpose) {
+            alert("Please complete all required fields (marked with *).");
+            return;
+        }
+        if (!Email.includes('@') || !Email.includes('.')) {
+            alert("Enter a valid email address.");
+            return;
+        }
+        if (!/^\d{10}$/.test(Contact)) {
+            alert("Contact number must be exactly 10 digits.");
+            return;
+        }
+        if (!/^\d{10}$/.test(WhatsApp)) {
+            alert("WhatsApp number must be exactly 10 digits.");
+            return;
+        }
+
+        let Qualification = QualificationSelected;
+        let OtherQualification = '';
+        if (Qualification === 'Other') {
+            const otherInput = document.querySelector('input[name="OtherQualification"]');
+            if (!otherInput || !otherInput.value.trim()) {
+                alert("Please specify your qualification in the 'Other' field.");
+                return;
+            }
+            OtherQualification = otherInput.value.trim();
+            Qualification = 'Other (specified)';
+        }
+
+        const domainsChecked = document.querySelectorAll('input[name="Domains"]:checked');
+        const Domains = Array.from(domainsChecked).map(cb => cb.value).join(', ');
+        if (domainsChecked.length === 0) {
+            if (!confirm("No domain selected. Are you sure you want to submit? (We recommend selecting at least one area of interest)")) {
+                return;
+            }
+        }
+
+        const formData = new URLSearchParams();
+        formData.append('Timestamp', new Date().toISOString());
+        formData.append('FullName', FullName);
+        formData.append('Email', Email);
+        formData.append('Contact', Contact);
+        formData.append('WhatsApp', WhatsApp);
+        formData.append('College', College);
+        formData.append('Branch', Branch);
+        formData.append('Qualification', Qualification);
+        formData.append('OtherQualification', OtherQualification);
+        formData.append('PursuingYear', PursuingYear);
+        formData.append('Domains', Domains);
+        formData.append('Languages', Languages);
+        formData.append('Purpose', Purpose);
+        formData.append('JoinedLinkedin', JoinedLinkedin);
+        formData.append('JoinedWhatsapp', JoinedWhatsapp);
+
+        fetch(SCRIPT_URL, { method: 'POST', body: formData })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    alert("✅ Application submitted successfully! Your data has been saved to the Google Sheet.");
+                    // Optional: reset form here (uncomment if needed)
+                    // form.reset();
+                    // otherDiv.style.display = 'none';
+                } else {
+                    alert("❌ Something went wrong: " + (data.error || "Unknown error") + "\nPlease try again or contact support.");
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert("❌ Network error. Please check your internet connection and try again.");
+            });
+    });
+</script>
+</body>
+</html>
